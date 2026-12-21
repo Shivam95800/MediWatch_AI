@@ -109,7 +109,9 @@ def run_challenge2012_pipeline(config: dict) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Phase 4 preprocessing (NO model training).")
     parser.add_argument("--config", default="ml/configs/data_pipeline.yaml")
-    parser.add_argument("--check-eicu", action="store_true", help="Also validate eICU-CRD Demo raw files.")
+    parser.add_argument(
+        "--check-eicu", action="store_true", help="Also validate eICU-CRD Demo raw files."
+    )
     args = parser.parse_args()
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")

@@ -24,7 +24,10 @@ class ConnectionManager:
         self._patient_channels[patient_id].add(websocket)
         logger.info(
             "ws_patient_connected",
-            extra={"patient_id": patient_id, "connections": len(self._patient_channels[patient_id])},
+            extra={
+                "patient_id": patient_id,
+                "connections": len(self._patient_channels[patient_id]),
+            },
         )
 
     def disconnect_patient(self, patient_id: str, websocket: WebSocket) -> None:
@@ -45,7 +48,9 @@ class ConnectionManager:
         self._dashboard_clients.discard(websocket)
         logger.info("ws_dashboard_disconnected")
 
-    async def _send_batch(self, clients: set[WebSocket], message: dict[str, Any]) -> list[WebSocket]:
+    async def _send_batch(
+        self, clients: set[WebSocket], message: dict[str, Any]
+    ) -> list[WebSocket]:
         dead: list[WebSocket] = []
         for ws in list(clients):
             try:

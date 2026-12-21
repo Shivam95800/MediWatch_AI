@@ -96,14 +96,14 @@ def build_serving_aligned_features(
         spo2_last = last_vals.get("spo2", np.nan)
 
         feat["shock_index_last"] = (
-            hr_last / sys_last if (pd.notna(hr_last) and pd.notna(sys_last) and sys_last > 0) else np.nan
+            hr_last / sys_last
+            if (pd.notna(hr_last) and pd.notna(sys_last) and sys_last > 0)
+            else np.nan
         )
         feat["pulse_pressure_last"] = (
             sys_last - dias_last if (pd.notna(sys_last) and pd.notna(dias_last)) else np.nan
         )
-        feat["spo2_deficit_last"] = (
-            max(0.0, 95.0 - spo2_last) if pd.notna(spo2_last) else np.nan
-        )
+        feat["spo2_deficit_last"] = max(0.0, 95.0 - spo2_last) if pd.notna(spo2_last) else np.nan
         rows.append(feat)
 
     return pd.DataFrame(rows)
@@ -150,7 +150,9 @@ class TrainOnlyImputerScaler:
 
     def transform(self, x: pd.DataFrame | np.ndarray) -> np.ndarray:
         if not self._is_fitted:
-            raise RuntimeError("TrainOnlyImputerScaler must be fitted on TRAIN split before transform().")
+            raise RuntimeError(
+                "TrainOnlyImputerScaler must be fitted on TRAIN split before transform()."
+            )
         imputed = self.imputer.transform(x)
         return self.scaler.transform(imputed)
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -103,7 +104,11 @@ class SimulatorManager:
         self._sessions[patient_id] = session
         logger.info(
             "simulator_session_started",
-            extra={"patient_id": patient_id, "scenario": scenario.value, "data_source": "simulated"},
+            extra={
+                "patient_id": patient_id,
+                "scenario": scenario.value,
+                "data_source": "simulated",
+            },
         )
         return self._to_status(session)
 
@@ -113,10 +118,8 @@ class SimulatorManager:
         if session is None:
             return False
         session.task.cancel()
-        try:
+        with contextlib.suppress(asyncio.CancelledError):
             await session.task
-        except asyncio.CancelledError:
-            pass
         return True
 
     async def stop_all(self) -> None:

@@ -55,7 +55,9 @@ class AlertRepository:
                 sort=[("triggered_at", DESCENDING)],
             )
         except PyMongoError as exc:
-            raise DatabaseUnavailableError(f"Database error checking alert cooldown: {exc}") from exc
+            raise DatabaseUnavailableError(
+                f"Database error checking alert cooldown: {exc}"
+            ) from exc
         return _serialize(doc) if doc else None
 
     async def increment_occurrence(

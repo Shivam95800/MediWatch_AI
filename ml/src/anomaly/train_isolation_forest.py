@@ -34,7 +34,9 @@ logger = logging.getLogger("mediwatch.ml.iforest")
 
 
 def _schema_sha256(feature_names: list[str]) -> str:
-    return hashlib.sha256(json.dumps(feature_names, separators=(",", ":")).encode("utf-8")).hexdigest()
+    return hashlib.sha256(
+        json.dumps(feature_names, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
 
 
 def build_anomaly_feature_frame(
@@ -61,7 +63,9 @@ def _is_within_normal_bounds(df: pd.DataFrame, bounds: dict[str, tuple[float, fl
     return mask
 
 
-def _compute_reference_stats(x_train: np.ndarray, feature_names: list[str]) -> dict[str, dict[str, float]]:
+def _compute_reference_stats(
+    x_train: np.ndarray, feature_names: list[str]
+) -> dict[str, dict[str, float]]:
     stats: dict[str, dict[str, float]] = {}
     for idx, name in enumerate(feature_names):
         col = x_train[:, idx]
@@ -170,10 +174,16 @@ def train_isolation_forest_from_frames(
     feat_df = build_anomaly_feature_frame(vitals_df, id_col=id_col, order_col=order_col)
     feat_df["is_normal"] = _is_within_normal_bounds(feat_df, bounds)
 
-    train_mask = feat_df[id_col].isin(set(splits["train"])) & feat_df[id_col].isin(surviving_ids) & feat_df["is_normal"]
+    train_mask = (
+        feat_df[id_col].isin(set(splits["train"]))
+        & feat_df[id_col].isin(surviving_ids)
+        & feat_df["is_normal"]
+    )
     train_df = feat_df.loc[train_mask].copy()
     if len(train_df) < 20:
-        raise ValueError(f"Insufficient normal training rows ({len(train_df)}) to fit Isolation Forest.")
+        raise ValueError(
+            f"Insufficient normal training rows ({len(train_df)}) to fit Isolation Forest."
+        )
 
     max_rows = int(if_cfg.get("max_train_rows", 50000))
     if len(train_df) > max_rows:
@@ -183,7 +193,9 @@ def train_isolation_forest_from_frames(
     test_df = feat_df[feat_df[id_col].isin(set(splits["test"]))].copy()
 
     # Keep rows with at least 4 of 6 core vitals observed to avoid pure-imputation artifacts.
-    core_cols = [c for c in ("hr", "spo2", "temp_c", "rr", "sys_bp", "dias_bp") if c in feat_df.columns]
+    core_cols = [
+        c for c in ("hr", "spo2", "temp_c", "rr", "sys_bp", "dias_bp") if c in feat_df.columns
+    ]
     val_df = val_df[val_df[core_cols].notna().sum(axis=1) >= 4].copy()
     test_df = test_df[test_df[core_cols].notna().sum(axis=1) >= 4].copy()
 
@@ -231,8 +243,12 @@ def train_isolation_forest_from_frames(
     test_normal = test_df["is_normal"].to_numpy(dtype=bool)
     preds_test = best_model.predict(x_test) == -1
     test_metrics = {
-        "normal_false_alarm_rate": round(float(preds_test[test_normal].mean()), 4) if test_normal.any() else None,
-        "extreme_detection_rate": round(float(preds_test[~test_normal].mean()), 4) if (~test_normal).any() else None,
+        "normal_false_alarm_rate": (
+            round(float(preds_test[test_normal].mean()), 4) if test_normal.any() else None
+        ),
+        "extreme_detection_rate": (
+            round(float(preds_test[~test_normal].mean()), 4) if (~test_normal).any() else None
+        ),
         "n_normal": int(test_normal.sum()),
         "n_extreme": int((~test_normal).sum()),
     }
@@ -253,7 +269,9 @@ def train_isolation_forest_from_frames(
         {"imputer": imputer, "scaler": scaler, "reference_stats": ref_stats},
         artifacts_dir / "preprocessor.joblib",
     )
-    (artifacts_dir / "feature_schema.json").write_text(json.dumps(schema, indent=2), encoding="utf-8")
+    (artifacts_dir / "feature_schema.json").write_text(
+        json.dumps(schema, indent=2), encoding="utf-8"
+    )
 
     metadata = {
         "model_name": model_name,

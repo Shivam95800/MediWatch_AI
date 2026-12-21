@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import pytest
-
 from app.schemas.vitals import DataSourceEnum, ScenarioEnum, VitalReadingCreate
 from app.simulator.generator import VitalsSimulator
 

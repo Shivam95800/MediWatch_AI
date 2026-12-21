@@ -5,7 +5,9 @@ from __future__ import annotations
 from fastapi.testclient import TestClient
 
 
-def _sample_patient(code: str = "DEMO-0001", name: str = "Alex Morgan", ward: str = "ICU-A") -> dict:
+def _sample_patient(
+    code: str = "DEMO-0001", name: str = "Alex Morgan", ward: str = "ICU-A"
+) -> dict:
     return {
         "patient_code": code,
         "full_name": name,

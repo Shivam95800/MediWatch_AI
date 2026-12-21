@@ -52,7 +52,9 @@ def _build_anomaly_vector(
         "sys_bp": sys_bp,
         "dias_bp": dias_bp,
         "shock_index": (
-            hr / sys_bp if (not np.isnan(hr) and not np.isnan(sys_bp) and sys_bp > 0) else float("nan")
+            hr / sys_bp
+            if (not np.isnan(hr) and not np.isnan(sys_bp) and sys_bp > 0)
+            else float("nan")
         ),
         "pulse_pressure": (
             sys_bp - dias_bp if (not np.isnan(sys_bp) and not np.isnan(dias_bp)) else float("nan")

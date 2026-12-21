@@ -74,7 +74,9 @@ def load_artifact_bundle(
 
     for required in REQUIRED_BUNDLE_FILES:
         if not (version_dir / required).exists():
-            raise FileNotFoundError(f"Missing required artifact file '{required}' in {version_dir}.")
+            raise FileNotFoundError(
+                f"Missing required artifact file '{required}' in {version_dir}."
+            )
 
     model_path = version_dir / model_filename
     if not model_path.exists():
@@ -94,7 +96,9 @@ def load_artifact_bundle(
     feature_names = schema.get("feature_names")
     expected_sha = schema.get("sha256")
     if not isinstance(feature_names, list) or not feature_names:
-        raise ValueError(f"Invalid or empty feature_names in {version_dir / 'feature_schema.json'}.")
+        raise ValueError(
+            f"Invalid or empty feature_names in {version_dir / 'feature_schema.json'}."
+        )
     actual_sha = compute_schema_sha256(feature_names)
     if expected_sha and actual_sha != expected_sha:
         raise ValueError(

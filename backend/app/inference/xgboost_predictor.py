@@ -146,7 +146,9 @@ class XGBoostPredictor(BasePredictor):
                 for idx in top_idx:
                     fname = self._feature_names[idx]
                     raw_val = value_map.get(fname)
-                    clean_val = None if (raw_val is None or np.isnan(raw_val)) else round(raw_val, 3)
+                    clean_val = (
+                        None if (raw_val is None or np.isnan(raw_val)) else round(raw_val, 3)
+                    )
                     top_contributors.append(
                         FeatureContribution(
                             feature=fname,

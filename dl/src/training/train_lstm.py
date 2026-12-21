@@ -85,7 +85,9 @@ def _eval_metrics(y_true: np.ndarray, y_prob: np.ndarray, threshold: float) -> d
     }
 
 
-def _predict_probs(model: nn.Module, loader: DataLoader, device: torch.device) -> tuple[np.ndarray, np.ndarray]:
+def _predict_probs(
+    model: nn.Module, loader: DataLoader, device: torch.device
+) -> tuple[np.ndarray, np.ndarray]:
     model.eval()
     probs, labels = [], []
     with torch.no_grad():
@@ -270,11 +272,11 @@ def train_lstm_from_frames(
         avg_loss = total_loss / max(1, len(tr_loader.dataset))
         va_y, va_prob = _predict_probs(model, va_loader, device)
         val_metric = (
-            float(average_precision_score(va_y, va_prob))
-            if len(np.unique(va_y)) > 1
-            else -avg_loss
+            float(average_precision_score(va_y, va_prob)) if len(np.unique(va_y)) > 1 else -avg_loss
         )
-        history.append({"epoch": epoch, "train_loss": round(avg_loss, 4), "val_auprc": round(val_metric, 4)})
+        history.append(
+            {"epoch": epoch, "train_loss": round(avg_loss, 4), "val_auprc": round(val_metric, 4)}
+        )
 
         if val_metric > best_score:
             best_score = val_metric
@@ -289,7 +291,9 @@ def train_lstm_from_frames(
 
     model.load_state_dict(best_state)
     va_y, va_prob = _predict_probs(model, va_loader, device)
-    threshold = _find_best_threshold(va_y, va_prob, metric=str(train_cfg.get("threshold_metric", "f2")))
+    threshold = _find_best_threshold(
+        va_y, va_prob, metric=str(train_cfg.get("threshold_metric", "f2"))
+    )
 
     te_y, te_prob = _predict_probs(model, te_loader, device)
     test_metrics = _eval_metrics(te_y, te_prob, threshold)
@@ -298,7 +302,9 @@ def train_lstm_from_frames(
     out_dir = Path(config["paths"]["artifacts_dir"]) / model_name / version
     out_dir.mkdir(parents=True, exist_ok=True)
     torch.save(model.to("cpu").state_dict(), out_dir / "model.pt")
-    (out_dir / "preprocessor.json").write_text(json.dumps(scaler.to_dict(), indent=2), encoding="utf-8")
+    (out_dir / "preprocessor.json").write_text(
+        json.dumps(scaler.to_dict(), indent=2), encoding="utf-8"
+    )
 
     schema = {
         "dataset": config["dataset_name"],
@@ -392,7 +398,11 @@ def main() -> None:
     if not outcomes_path.exists():
         raise FileNotFoundError(f"Missing Outcomes-a.txt at {outcomes_path}.")
     outcomes = pd.read_csv(outcomes_path)
-    label_map = dict(zip(outcomes["RecordID"].astype(int), outcomes["In-hospital_death"].astype(int), strict=True))
+    label_map = dict(
+        zip(
+            outcomes["RecordID"].astype(int), outcomes["In-hospital_death"].astype(int), strict=True
+        )
+    )
 
     xgb_meta_path = Path(config["paths"]["xgb_metadata_path"])
     xgb_metrics = None

@@ -123,7 +123,15 @@ def test_valid_bundle_loads_and_predicts_real_model_output(tmp_path: Path) -> No
 def test_runtime_feature_builder_computes_clinical_ratios() -> None:
     arr, values = build_runtime_feature_vector(
         {"age": 50, "sex": "M"},
-        [{"timestamp": datetime.now(UTC), "hr": 100.0, "spo2": 91.0, "sys_bp": 100.0, "dias_bp": 60.0}],
+        [
+            {
+                "timestamp": datetime.now(UTC),
+                "hr": 100.0,
+                "spo2": 91.0,
+                "sys_bp": 100.0,
+                "dias_bp": 60.0,
+            }
+        ],
         ["age", "sex", "shock_index_last", "pulse_pressure_last", "spo2_deficit_last"],
     )
     assert arr.shape == (1, 5)

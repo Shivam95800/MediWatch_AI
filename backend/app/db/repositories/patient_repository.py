@@ -104,10 +104,7 @@ class PatientRepository:
         try:
             total = await self._collection.count_documents(query)
             cursor = (
-                self._collection.find(query)
-                .sort("created_at", DESCENDING)
-                .skip(skip)
-                .limit(limit)
+                self._collection.find(query).sort("created_at", DESCENDING).skip(skip).limit(limit)
             )
             docs = await cursor.to_list(length=limit)
         except PyMongoError as exc:

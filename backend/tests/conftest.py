@@ -7,10 +7,6 @@ from datetime import UTC, datetime
 from typing import Any
 
 import pytest
-from bson import ObjectId
-from bson.errors import InvalidId
-from fastapi.testclient import TestClient
-
 from app.api.v1.dependencies import get_patient_service, get_vitals_service
 from app.core.config import Settings
 from app.core.exceptions import BadRequestError, ConflictError
@@ -18,6 +14,9 @@ from app.main import create_app
 from app.services.patient_service import PatientService
 from app.services.vitals_service import VitalsService
 from app.websocket.manager import ConnectionManager
+from bson import ObjectId
+from bson.errors import InvalidId
+from fastapi.testclient import TestClient
 
 
 class InMemoryPatientRepository:

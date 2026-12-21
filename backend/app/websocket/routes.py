@@ -47,7 +47,9 @@ async def stream_patient_vitals(
             await websocket.send_json(_envelope("snapshot", snapshot_payload, source))
         except AppError as exc:
             await websocket.send_json(
-                _envelope("error", {"code": exc.code, "message": exc.message}, DataSourceEnum.SIMULATED)
+                _envelope(
+                    "error", {"code": exc.code, "message": exc.message}, DataSourceEnum.SIMULATED
+                )
             )
             await websocket.close(code=1008)
             return

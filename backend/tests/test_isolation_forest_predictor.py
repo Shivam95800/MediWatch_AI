@@ -60,7 +60,10 @@ def _export_temp_iforest_bundle(root: Path, version: str = "v1.0.0-test") -> Pat
     model.fit(scaler.transform(imputer.transform(x)))
 
     ref_stats = {
-        name: {"median": float(np.median(x[:, i])), "iqr": float(max(1e-3, np.subtract(*np.percentile(x[:, i], [75, 25]))))}
+        name: {
+            "median": float(np.median(x[:, i])),
+            "iqr": float(max(1e-3, np.subtract(*np.percentile(x[:, i], [75, 25])))),
+        }
         for i, name in enumerate(FEATURES)
     }
 

@@ -98,6 +98,7 @@ class RequestContextMiddleware(BaseHTTPMiddleware):
         call_next: Callable[[Request], Awaitable[Response]],
     ) -> Response:
         req_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+        request.state.request_id = req_id
         token = request_id_ctx.set(req_id)
         logger = logging.getLogger("mediwatch.http")
         start = time.perf_counter()

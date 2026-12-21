@@ -52,6 +52,7 @@ def require_auth_if_enabled(
         algorithm=settings.jwt_algorithm,
     )
 
+
 _alert_service_singleton: AlertService | None = None
 
 

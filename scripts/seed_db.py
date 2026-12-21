@@ -55,7 +55,10 @@ def main() -> None:
             elif resp.status_code == 409:
                 print(f"Skipped {patient['patient_code']} (already exists)")
             else:
-                print(f"Failed {patient['patient_code']}: HTTP {resp.status_code} {resp.text}", file=sys.stderr)
+                print(
+                    f"Failed {patient['patient_code']}: HTTP {resp.status_code} {resp.text}",
+                    file=sys.stderr,
+                )
                 raise SystemExit(1)
 
 

@@ -5,10 +5,9 @@ from __future__ import annotations
 from unittest.mock import AsyncMock
 
 import pytest
-from fastapi.testclient import TestClient
-
 from app.core.config import DISCLAIMER
 from app.db.mongo import mongo_manager
+from fastapi.testclient import TestClient
 
 
 def test_health_degraded_when_db_disconnected(
@@ -25,9 +24,7 @@ def test_health_degraded_when_db_disconnected(
     assert payload["disclaimer"] == DISCLAIMER
 
 
-def test_health_ok_when_db_connected(
-    client: TestClient, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_health_ok_when_db_connected(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(mongo_manager, "ping", AsyncMock(return_value=True))
     response = client.get("/api/v1/health", headers={"X-Request-ID": "req-abc-123"})
     assert response.status_code == 200

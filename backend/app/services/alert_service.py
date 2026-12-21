@@ -46,11 +46,7 @@ class AlertService:
         self._normal_streak: dict[str, int] = {}
 
     async def _broadcast_alert(self, event: str, alert: AlertResponse) -> None:
-        ds = (
-            DataSourceEnum.SIMULATED
-            if alert.data_source == "simulated"
-            else DataSourceEnum.MANUAL
-        )
+        ds = DataSourceEnum.SIMULATED if alert.data_source == "simulated" else DataSourceEnum.MANUAL
         frame = WebSocketEnvelope(
             event=event,
             timestamp=datetime.now(UTC),

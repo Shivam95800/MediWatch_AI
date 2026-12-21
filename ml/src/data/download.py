@@ -148,9 +148,7 @@ def main() -> None:
 
     manifest_path = raw_dir / "checksums.json"
     manifest = _load_manifest(manifest_path)
-    targets = (
-        list(config["datasets"].keys()) if args.dataset == "all" else [args.dataset]
-    )
+    targets = list(config["datasets"].keys()) if args.dataset == "all" else [args.dataset]
 
     for ds_name in targets:
         new_hashes = download_dataset(

@@ -71,18 +71,28 @@ def evaluate_vital_rules(
             thresh = 40.0 if hr < 40.0 else 130.0
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "hr_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "hr_threshold",
                     AlertSeverityEnum.CRITICAL,
-                    f"HR is {hr:.1f} bpm (critical band <40 or >130 bpm).", hr, thresh,
+                    f"HR is {hr:.1f} bpm (critical band <40 or >130 bpm).",
+                    hr,
+                    thresh,
                 )
             )
         elif hr < 50.0 or hr >= 100.0:
             thresh = 50.0 if hr < 50.0 else 100.0
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "hr_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "hr_threshold",
                     AlertSeverityEnum.WARNING,
-                    f"HR is {hr:.1f} bpm (warning band <50 or >=100 bpm).", hr, thresh,
+                    f"HR is {hr:.1f} bpm (warning band <50 or >=100 bpm).",
+                    hr,
+                    thresh,
                 )
             )
 
@@ -91,17 +101,27 @@ def evaluate_vital_rules(
         if spo2 < 92.0:
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "spo2_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "spo2_threshold",
                     AlertSeverityEnum.CRITICAL,
-                    f"SpO2 dropped to {spo2:.1f}% (critical threshold <92%).", spo2, 92.0,
+                    f"SpO2 dropped to {spo2:.1f}% (critical threshold <92%).",
+                    spo2,
+                    92.0,
                 )
             )
         elif spo2 < 95.0:
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "spo2_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "spo2_threshold",
                     AlertSeverityEnum.WARNING,
-                    f"SpO2 dropped to {spo2:.1f}% (warning band 92-94.9%).", spo2, 95.0,
+                    f"SpO2 dropped to {spo2:.1f}% (warning band 92-94.9%).",
+                    spo2,
+                    95.0,
                 )
             )
 
@@ -111,18 +131,28 @@ def evaluate_vital_rules(
             thresh = 35.0 if temp <= 35.0 else 39.0
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "temp_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "temp_threshold",
                     AlertSeverityEnum.CRITICAL,
-                    f"Temperature is {temp:.2f} C (critical <=35.0 or >39.0 C).", temp, thresh,
+                    f"Temperature is {temp:.2f} C (critical <=35.0 or >39.0 C).",
+                    temp,
+                    thresh,
                 )
             )
         elif temp <= 36.0 or temp > 38.0:
             thresh = 36.0 if temp <= 36.0 else 38.0
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "temp_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "temp_threshold",
                     AlertSeverityEnum.WARNING,
-                    f"Temperature is {temp:.2f} C (warning 35.1-36.0 or 38.1-39.0 C).", temp, thresh,
+                    f"Temperature is {temp:.2f} C (warning 35.1-36.0 or 38.1-39.0 C).",
+                    temp,
+                    thresh,
                 )
             )
 
@@ -132,18 +162,28 @@ def evaluate_vital_rules(
             thresh = 8.0 if rr <= 8.0 else 25.0
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "rr_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "rr_threshold",
                     AlertSeverityEnum.CRITICAL,
-                    f"Respiratory rate is {rr:.1f}/min (critical <=8 or >=25/min).", rr, thresh,
+                    f"Respiratory rate is {rr:.1f}/min (critical <=8 or >=25/min).",
+                    rr,
+                    thresh,
                 )
             )
         elif rr <= 11.0 or rr >= 21.0:
             thresh = 11.0 if rr <= 11.0 else 21.0
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "rr_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "rr_threshold",
                     AlertSeverityEnum.WARNING,
-                    f"Respiratory rate is {rr:.1f}/min (warning 9-11 or 21-24/min).", rr, thresh,
+                    f"Respiratory rate is {rr:.1f}/min (warning 9-11 or 21-24/min).",
+                    rr,
+                    thresh,
                 )
             )
 
@@ -153,18 +193,28 @@ def evaluate_vital_rules(
             thresh = 90.0 if sys_bp <= 90.0 else 220.0
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "sys_bp_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "sys_bp_threshold",
                     AlertSeverityEnum.CRITICAL,
-                    f"Systolic BP is {sys_bp:.1f} mmHg (critical <=90 or >=220).", sys_bp, thresh,
+                    f"Systolic BP is {sys_bp:.1f} mmHg (critical <=90 or >=220).",
+                    sys_bp,
+                    thresh,
                 )
             )
         elif sys_bp <= 100.0 or sys_bp >= 180.0:
             thresh = 100.0 if sys_bp <= 100.0 else 180.0
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "sys_bp_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "sys_bp_threshold",
                     AlertSeverityEnum.WARNING,
-                    f"Systolic BP is {sys_bp:.1f} mmHg (warning 91-100 or 180-219).", sys_bp, thresh,
+                    f"Systolic BP is {sys_bp:.1f} mmHg (warning 91-100 or 180-219).",
+                    sys_bp,
+                    thresh,
                 )
             )
 
@@ -174,18 +224,28 @@ def evaluate_vital_rules(
             thresh = 40.0 if dias_bp < 40.0 else 120.0
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "dias_bp_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "dias_bp_threshold",
                     AlertSeverityEnum.CRITICAL,
-                    f"Diastolic BP is {dias_bp:.1f} mmHg (critical <40 or >=120).", dias_bp, thresh,
+                    f"Diastolic BP is {dias_bp:.1f} mmHg (critical <40 or >=120).",
+                    dias_bp,
+                    thresh,
                 )
             )
         elif dias_bp < 50.0 or dias_bp >= 105.0:
             thresh = 50.0 if dias_bp < 50.0 else 105.0
             alerts.append(
                 _rule_alert(
-                    patient_id, patient_code, data_source, "dias_bp_threshold",
+                    patient_id,
+                    patient_code,
+                    data_source,
+                    "dias_bp_threshold",
                     AlertSeverityEnum.WARNING,
-                    f"Diastolic BP is {dias_bp:.1f} mmHg (warning 40-49 or 105-119).", dias_bp, thresh,
+                    f"Diastolic BP is {dias_bp:.1f} mmHg (warning 40-49 or 105-119).",
+                    dias_bp,
+                    thresh,
                 )
             )
 
@@ -209,7 +269,9 @@ def evaluate_anomaly_trigger(
         return None
     is_critical = consecutive_anomalies >= 2 or anomaly_score < (decision_threshold - 0.15)
     severity = AlertSeverityEnum.CRITICAL if is_critical else AlertSeverityEnum.WARNING
-    vitals_note = f" Top deviating: {', '.join(contributing_vitals)}." if contributing_vitals else ""
+    vitals_note = (
+        f" Top deviating: {', '.join(contributing_vitals)}." if contributing_vitals else ""
+    )
     return CandidateAlert(
         patient_id=patient_id,
         patient_code=patient_code,
@@ -237,15 +299,17 @@ def evaluate_model_risk_trigger(
     previous_risk_score: float | None = None,
 ) -> CandidateAlert | None:
     """Convert a real supervised model risk score (XGBoost / LSTM) into a candidate alert."""
-    sharp_jump = (
-        previous_risk_score is not None and (risk_score - previous_risk_score) >= 0.20
-    )
+    sharp_jump = previous_risk_score is not None and (risk_score - previous_risk_score) >= 0.20
     high_thresh = min(0.95, threshold_used + 0.25)
     watch_thresh = max(0.05, threshold_used * 0.6)
 
     if risk_score >= high_thresh or sharp_jump:
         severity = AlertSeverityEnum.CRITICAL
-        reason = "rapid risk jump >= +0.20" if sharp_jump and risk_score < high_thresh else "high risk band"
+        reason = (
+            "rapid risk jump >= +0.20"
+            if sharp_jump and risk_score < high_thresh
+            else "high risk band"
+        )
         thresh = high_thresh
     elif risk_score >= threshold_used:
         severity = AlertSeverityEnum.WARNING

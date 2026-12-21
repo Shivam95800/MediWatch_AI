@@ -73,7 +73,9 @@ def test_report_service_summary_and_csv_disclaimer() -> None:
             for i in range(4)
         ]
         preds = [{"model_name": "xgboost_outcome", "model_version": "v1.0.0", "risk_score": 0.42}]
-        anoms = [{"model_name": "isolation_forest_vitals", "model_version": "v1.0.0", "is_anomaly": True}]
+        anoms = [
+            {"model_name": "isolation_forest_vitals", "model_version": "v1.0.0", "is_anomaly": True}
+        ]
         alerts = [
             {"severity": "warning", "message": "warn"},
             {"severity": "critical", "message": "crit"},

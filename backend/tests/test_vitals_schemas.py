@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 import pytest
-from pydantic import ValidationError
-
 from app.schemas.vitals import DataSourceEnum, VitalBatchCreate, VitalReadingCreate
+from pydantic import ValidationError
 
 
 def test_valid_reading_computes_map_and_missing_fields() -> None:

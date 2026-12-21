@@ -113,34 +113,42 @@ def build_error_response(
     message: str,
     status_code: int,
     details: dict[str, Any] | list[Any] | None = None,
+    request: Request | None = None,
 ) -> JSONResponse:
     """Create a JSONResponse conforming to the uniform error envelope."""
+    req_id = get_request_id()
+    if req_id is None and request is not None:
+        req_id = getattr(request.state, "request_id", None) or request.headers.get("X-Request-ID")
     body: dict[str, Any] = {
         "error": {
             "code": code,
             "message": message,
             "details": details if details is not None else {},
-            "request_id": get_request_id(),
+            "request_id": req_id,
         }
     }
-    return JSONResponse(status_code=status_code, content=body)
+    response = JSONResponse(status_code=status_code, content=body)
+    if req_id is not None:
+        response.headers.setdefault("X-Request-ID", req_id)
+    return response
 
 
 def register_exception_handlers(app: FastAPI) -> None:
     """Attach global exception handlers so all failures share one JSON format."""
 
     @app.exception_handler(AppError)
-    async def handle_app_error(_request: Request, exc: AppError) -> JSONResponse:
+    async def handle_app_error(request: Request, exc: AppError) -> JSONResponse:
         return build_error_response(
             code=exc.code,
             message=exc.message,
             status_code=exc.status_code,
             details=exc.details,
+            request=request,
         )
 
     @app.exception_handler(RequestValidationError)
     async def handle_validation_error(
-        _request: Request, exc: RequestValidationError
+        request: Request, exc: RequestValidationError
     ) -> JSONResponse:
         sanitized_errors = [
             {
@@ -155,12 +163,11 @@ def register_exception_handlers(app: FastAPI) -> None:
             message="Request validation failed.",
             status_code=_HTTP_422,
             details={"fields": sanitized_errors},
+            request=request,
         )
 
     @app.exception_handler(StarletteHTTPException)
-    async def handle_http_exception(
-        _request: Request, exc: StarletteHTTPException
-    ) -> JSONResponse:
+    async def handle_http_exception(request: Request, exc: StarletteHTTPException) -> JSONResponse:
         code_map = {
             400: "bad_request",
             401: "unauthorized",
@@ -174,14 +181,16 @@ def register_exception_handlers(app: FastAPI) -> None:
             code=code_map.get(exc.status_code, f"http_{exc.status_code}"),
             message=str(exc.detail),
             status_code=exc.status_code,
+            request=request,
         )
 
     @app.exception_handler(Exception)
-    async def handle_unexpected_error(_request: Request, exc: Exception) -> JSONResponse:
+    async def handle_unexpected_error(request: Request, exc: Exception) -> JSONResponse:
         logger.exception("unhandled_exception", extra={"error_type": type(exc).__name__})
         # Never expose internal tracebacks to API clients.
         return build_error_response(
             code="internal_error",
             message="An unexpected internal error occurred.",
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            request=request,
         )

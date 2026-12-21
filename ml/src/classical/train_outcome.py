@@ -55,7 +55,9 @@ def _load_split_table(processed_dir: Path, split_name: str) -> pd.DataFrame:
     )
 
 
-def _measure_cpu_latency_ms(predict_fn, x_sample: np.ndarray, repeats: int = 50) -> dict[str, float]:
+def _measure_cpu_latency_ms(
+    predict_fn, x_sample: np.ndarray, repeats: int = 50
+) -> dict[str, float]:
     single = x_sample[:1]
     times = []
     for _ in range(repeats):

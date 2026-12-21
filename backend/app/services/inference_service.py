@@ -99,9 +99,7 @@ class InferenceService:
             explanation = PredictionExplanation(
                 method=result.explanation_method,
                 top_contributors=[
-                    FeatureContributionResponse(
-                        feature=c.feature, value=c.value, impact=c.impact
-                    )
+                    FeatureContributionResponse(feature=c.feature, value=c.value, impact=c.impact)
                     for c in result.top_contributors
                 ],
             )

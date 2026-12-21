@@ -30,7 +30,9 @@ def _build_fixture_frames(seed: int = 42) -> tuple[pd.DataFrame, pd.DataFrame]:
                     "patientunitstayid": int(pid),
                     "observationoffset": step * 5,
                     "hr": 148.0 if is_extreme else float(rng.normal(76, 5)),
-                    "spo2": 82.0 if is_extreme else float(np.clip(rng.normal(97.5, 0.8), 94.5, 100.0)),
+                    "spo2": (
+                        82.0 if is_extreme else float(np.clip(rng.normal(97.5, 0.8), 94.5, 100.0))
+                    ),
                     "temp_c": 39.6 if is_extreme else float(rng.normal(36.8, 0.2)),
                     "rr": 32.0 if is_extreme else float(rng.normal(15, 1.5)),
                     "sys_bp": 78.0 if is_extreme else float(rng.normal(118, 6)),

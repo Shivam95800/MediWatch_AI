@@ -39,11 +39,7 @@ def compute_vital_stats(vitals: list[dict[str, Any]]) -> list[VitalStatSummary]:
     """Compute min, mean, max, and p95 per vital parameter across a window."""
     summaries: list[VitalStatSummary] = []
     for key in VITAL_KEYS:
-        vals = sorted(
-            float(row[key])
-            for row in vitals
-            if row.get(key) is not None
-        )
+        vals = sorted(float(row[key]) for row in vitals if row.get(key) is not None)
         if not vals:
             summaries.append(VitalStatSummary(vital=key, count=0))
             continue

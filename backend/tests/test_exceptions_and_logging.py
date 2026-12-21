@@ -5,13 +5,12 @@ from __future__ import annotations
 import json
 import logging
 
-from fastapi import APIRouter
-from fastapi.testclient import TestClient
-
 from app.core.config import Settings
 from app.core.exceptions import ModelNotAvailableError
 from app.core.logging import JsonFormatter, request_id_ctx
 from app.main import create_app
+from fastapi import APIRouter
+from fastapi.testclient import TestClient
 
 
 def test_json_formatter_includes_request_id_and_extras() -> None:

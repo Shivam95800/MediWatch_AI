@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import math
 import random
 import sys
@@ -109,10 +110,8 @@ def test_input_fuzz_never_crashes_patient_or_vitals_validation() -> None:
             "age": rng.choice(bad_numbers),
             "sex": rng.choice(["F", "M", "INVALID", "", None]),
         }
-        try:
+        with contextlib.suppress(ValidationError):
             PatientCreate.model_validate(candidate_patient)
-        except ValidationError:
-            pass
 
         candidate_vital = {
             "patient_id": rng.choice(["p1", ""]),
@@ -155,7 +154,9 @@ def test_end_to_end_simulator_validation_alerts_and_report() -> None:
             self.rows[aid].update(kwargs)
             return dict(self.rows[aid])
 
-        async def resolve_open_rule_alerts(self, _pid: str, note: str) -> list[dict[str, Any]]:  # noqa: ARG002
+        async def resolve_open_rule_alerts(
+            self, _pid: str, note: str
+        ) -> list[dict[str, Any]]:  # noqa: ARG002
             return []
 
     class _MemWS:

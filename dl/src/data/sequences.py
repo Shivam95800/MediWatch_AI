@@ -102,9 +102,9 @@ def build_patient_sequence_arrays(
             if obs_col in tail.columns:
                 mask_mat[seq_len - t_len :, idx] = tail[obs_col].to_numpy(dtype=np.float32)
             else:
-                mask_mat[seq_len - t_len :, idx] = (~np.isnan(val_mat[seq_len - t_len :, idx])).astype(
-                    np.float32
-                )
+                mask_mat[seq_len - t_len :, idx] = (
+                    ~np.isnan(val_mat[seq_len - t_len :, idx])
+                ).astype(np.float32)
 
         values_list.append(val_mat)
         masks_list.append(mask_mat)
@@ -112,8 +112,16 @@ def build_patient_sequence_arrays(
         if label_map is not None:
             labels_list.append(int(label_map[rid_int]))
 
-    values_arr = np.stack(values_list, axis=0) if values_list else np.empty((0, seq_len, n_vitals), dtype=np.float32)
-    masks_arr = np.stack(masks_list, axis=0) if masks_list else np.empty((0, seq_len, n_vitals), dtype=np.float32)
+    values_arr = (
+        np.stack(values_list, axis=0)
+        if values_list
+        else np.empty((0, seq_len, n_vitals), dtype=np.float32)
+    )
+    masks_arr = (
+        np.stack(masks_list, axis=0)
+        if masks_list
+        else np.empty((0, seq_len, n_vitals), dtype=np.float32)
+    )
     labels_arr = np.asarray(labels_list, dtype=np.float32) if label_map is not None else None
     return values_arr, masks_arr, labels_arr, kept_ids
 

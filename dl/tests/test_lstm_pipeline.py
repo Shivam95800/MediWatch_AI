@@ -20,7 +20,9 @@ from dl.src.training.train_lstm import train_lstm_from_frames
 VITALS = ["hr", "spo2", "temp_c", "rr", "sys_bp", "dias_bp"]
 
 
-def _make_synthetic_hourly_dataset(seed: int = 42) -> tuple[pd.DataFrame, dict[str, list[int]], dict[int, int]]:
+def _make_synthetic_hourly_dataset(
+    seed: int = 42,
+) -> tuple[pd.DataFrame, dict[str, list[int]], dict[int, int]]:
     rng = np.random.default_rng(seed)
     rows = []
     label_map: dict[int, int] = {}

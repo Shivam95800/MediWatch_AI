@@ -11,7 +11,7 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "N", "SIM"]
-ignore = ["B008"]  # FastAPI Depends()/Query() in defaults
+ignore = ["B008", "E501"]  # FastAPI Depends()/Query() defaults; line length enforced by black
 
 [tool.ruff.format]
 quote-style = "double"

@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from fastapi.testclient import TestClient
-
 from app.core.config import DISCLAIMER
+from fastapi.testclient import TestClient
 
 
 def _create_patient(client: TestClient, code: str = "DEMO-WS-1") -> str:

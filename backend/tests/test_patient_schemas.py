@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 import pytest
-from pydantic import ValidationError
-
 from app.schemas.patient import ContactInfo, PatientCreate, PatientUpdate, SexEnum
+from pydantic import ValidationError
 
 
 def test_patient_create_normalizes_code_and_defaults_synthetic() -> None:

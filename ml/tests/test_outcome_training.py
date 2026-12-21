@@ -19,7 +19,9 @@ from ml.src.evaluation.metrics import compute_classification_metrics, find_best_
 from ml.src.features.vitals_features import compute_feature_schema, save_feature_schema
 
 
-def _build_fixture_split(rng: np.random.Generator, n_rows: int, features: list[str]) -> pd.DataFrame:
+def _build_fixture_split(
+    rng: np.random.Generator, n_rows: int, features: list[str]
+) -> pd.DataFrame:
     data: dict[str, np.ndarray] = {}
     signal = rng.normal(0, 1, size=n_rows)
     for idx, col in enumerate(features):
@@ -64,9 +66,31 @@ def test_train_outcome_models_refuses_when_real_data_missing(tmp_path: Path) -> 
                     "artifacts_dir": str(tmp_path / "artifacts"),
                     "model_cards_dir": str(tmp_path / "cards"),
                 },
-                "threshold_tuning": {"metric": "f2", "grid_min": 0.1, "grid_max": 0.9, "grid_steps": 17},
-                "logistic_regression": {"model_name": "logreg_outcome", "C": 1.0, "max_iter": 500, "class_weight": "balanced"},
-                "xgboost": {"model_name": "xgboost_outcome", "n_estimators": 20, "max_depth": 2, "learning_rate": 0.1, "subsample": 0.9, "colsample_bytree": 0.9, "min_child_weight": 1, "reg_alpha": 0.0, "reg_lambda": 1.0, "early_stopping_rounds": 5, "eval_metric": "aucpr"},
+                "threshold_tuning": {
+                    "metric": "f2",
+                    "grid_min": 0.1,
+                    "grid_max": 0.9,
+                    "grid_steps": 17,
+                },
+                "logistic_regression": {
+                    "model_name": "logreg_outcome",
+                    "C": 1.0,
+                    "max_iter": 500,
+                    "class_weight": "balanced",
+                },
+                "xgboost": {
+                    "model_name": "xgboost_outcome",
+                    "n_estimators": 20,
+                    "max_depth": 2,
+                    "learning_rate": 0.1,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "min_child_weight": 1,
+                    "reg_alpha": 0.0,
+                    "reg_lambda": 1.0,
+                    "early_stopping_rounds": 5,
+                    "eval_metric": "aucpr",
+                },
                 "shap": {"enabled": False},
             }
         ),
@@ -82,7 +106,9 @@ def test_train_outcome_models_exports_valid_bundles_and_model_card(tmp_path: Pat
     processed = tmp_path / "processed"
     processed.mkdir()
     for split, n in (("train", 120), ("val", 50), ("test", 50)):
-        _build_fixture_split(rng, n, features).to_csv(processed / f"{split}_vitals.csv", index=False)
+        _build_fixture_split(rng, n, features).to_csv(
+            processed / f"{split}_vitals.csv", index=False
+        )
 
     schema = compute_feature_schema(
         features, dataset_name="fixture", window_hours=48, include_missingness=False
@@ -103,9 +129,31 @@ def test_train_outcome_models_exports_valid_bundles_and_model_card(tmp_path: Pat
                     "artifacts_dir": str(artifacts),
                     "model_cards_dir": str(cards),
                 },
-                "threshold_tuning": {"metric": "f2", "grid_min": 0.1, "grid_max": 0.9, "grid_steps": 17},
-                "logistic_regression": {"model_name": "logreg_outcome", "C": 1.0, "max_iter": 500, "class_weight": "balanced"},
-                "xgboost": {"model_name": "xgboost_outcome", "n_estimators": 25, "max_depth": 2, "learning_rate": 0.1, "subsample": 0.9, "colsample_bytree": 0.9, "min_child_weight": 1, "reg_alpha": 0.0, "reg_lambda": 1.0, "early_stopping_rounds": 10, "eval_metric": "aucpr"},
+                "threshold_tuning": {
+                    "metric": "f2",
+                    "grid_min": 0.1,
+                    "grid_max": 0.9,
+                    "grid_steps": 17,
+                },
+                "logistic_regression": {
+                    "model_name": "logreg_outcome",
+                    "C": 1.0,
+                    "max_iter": 500,
+                    "class_weight": "balanced",
+                },
+                "xgboost": {
+                    "model_name": "xgboost_outcome",
+                    "n_estimators": 25,
+                    "max_depth": 2,
+                    "learning_rate": 0.1,
+                    "subsample": 0.9,
+                    "colsample_bytree": 0.9,
+                    "min_child_weight": 1,
+                    "reg_alpha": 0.0,
+                    "reg_lambda": 1.0,
+                    "early_stopping_rounds": 10,
+                    "eval_metric": "aucpr",
+                },
                 "shap": {"enabled": False},
             }
         ),

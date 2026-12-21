@@ -62,7 +62,12 @@ def _export_temp_lstm_bundle(root: Path, version: str = "v1.0.0-test") -> Path:
                 "training_dataset": "unit-test-fixture",
                 "seq_len": 12,
                 "min_window_steps": 4,
-                "architecture": {"input_size": 12, "hidden_size": 16, "num_layers": 1, "dropout": 0.1},
+                "architecture": {
+                    "input_size": 12,
+                    "hidden_size": 16,
+                    "num_layers": 1,
+                    "dropout": 0.1,
+                },
                 "alert_threshold": 0.4,
                 "metrics": {},
                 "is_active": True,

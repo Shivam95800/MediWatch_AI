@@ -10,10 +10,35 @@ import subprocess
 import sys
 
 STEPS = [
-    [sys.executable, "-m", "ml.src.data.run_pipeline", "--config", "ml/configs/data_pipeline.yaml", "--check-eicu"],
-    [sys.executable, "-m", "ml.src.classical.train_outcome", "--config", "ml/configs/outcome_model.yaml"],
-    [sys.executable, "-m", "ml.src.anomaly.train_isolation_forest", "--config", "ml/configs/anomaly_model.yaml"],
-    [sys.executable, "-m", "dl.src.training.train_lstm", "--config", "dl/configs/lstm_temporal.yaml"],
+    [
+        sys.executable,
+        "-m",
+        "ml.src.data.run_pipeline",
+        "--config",
+        "ml/configs/data_pipeline.yaml",
+        "--check-eicu",
+    ],
+    [
+        sys.executable,
+        "-m",
+        "ml.src.classical.train_outcome",
+        "--config",
+        "ml/configs/outcome_model.yaml",
+    ],
+    [
+        sys.executable,
+        "-m",
+        "ml.src.anomaly.train_isolation_forest",
+        "--config",
+        "ml/configs/anomaly_model.yaml",
+    ],
+    [
+        sys.executable,
+        "-m",
+        "dl.src.training.train_lstm",
+        "--config",
+        "dl/configs/lstm_temporal.yaml",
+    ],
 ]
 
 
