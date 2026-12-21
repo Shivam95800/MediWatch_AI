@@ -1,0 +1,39 @@
+# Phase 7 PyTorch LSTM Temporal Deterioration-Risk Configuration
+model_name: "lstm_temporal"
+model_version: "v1.0.0"
+random_seed: 42
+dataset_name: "PhysioNet/CinC Challenge 2012 (Set A)"
+
+paths:
+  hourly_interim_path: ml/data/interim/challenge2012_hourly
+  splits_path: ml/data/interim/splits.json
+  xgb_metadata_path: ml/artifacts/xgboost_outcome/v1.0.0/metadata.json
+  artifacts_dir: dl/artifacts
+  model_cards_dir: docs/model_cards
+
+sequence:
+  # Last 24 hourly steps (aligned with Challenge 2012 hourly grid).
+  # Values + binary observation mask => 12 input channels per step.
+  seq_len: 24
+  min_window_steps: 6
+  vitals:
+    - hr
+    - spo2
+    - temp_c
+    - rr
+    - sys_bp
+    - dias_bp
+
+model:
+  hidden_size: 64
+  num_layers: 2
+  dropout: 0.25
+
+training:
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  max_epochs: 35
+  early_stopping_patience: 6
+  grad_clip_norm: 1.0
+  threshold_metric: "f2"

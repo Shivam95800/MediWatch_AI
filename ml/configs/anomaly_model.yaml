@@ -1,0 +1,43 @@
+# Phase 6 Isolation Forest Anomaly Detection Configuration
+model_name: "isolation_forest_vitals"
+model_version: "v1.0.0"
+random_seed: 42
+dataset_source: "eicu_demo"  # or "challenge2012" fallback
+
+paths:
+  raw_eicu_dir: ml/data/raw/eicu_demo
+  interim_dir: ml/data/interim
+  artifacts_dir: ml/artifacts
+  model_cards_dir: docs/model_cards
+
+# Normal resting-adult physiological ranges used strictly to select
+# reference "normal" training windows from surviving patients.
+normal_reference_bounds:
+  hr: [55.0, 100.0]
+  spo2: [94.0, 100.0]
+  temp_c: [36.0, 37.8]
+  rr: [10.0, 20.0]
+  sys_bp: [95.0, 140.0]
+  dias_bp: [60.0, 90.0]
+
+features:
+  - hr
+  - spo2
+  - temp_c
+  - rr
+  - sys_bp
+  - dias_bp
+  - shock_index
+  - pulse_pressure
+  - delta_hr
+  - delta_spo2
+  - delta_sys_bp
+
+isolation_forest:
+  n_estimators: 200
+  max_samples: "auto"
+  # Contamination sweep evaluated on validation; default selected if balanced.
+  contamination_grid: [0.01, 0.02, 0.03, 0.05]
+  default_contamination: 0.02
+  # Cap training rows for fast reproducible CPU runs.
+  max_train_rows: 50000

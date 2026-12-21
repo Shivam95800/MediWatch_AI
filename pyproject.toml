@@ -1,0 +1,18 @@
+# Shared Python linting & formatting config across backend/, ml/, and dl/.
+# Runtime dependencies remain strictly separate in each package's requirements.txt.
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "SIM"]
+ignore = ["B008"]  # FastAPI Depends()/Query() in defaults
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

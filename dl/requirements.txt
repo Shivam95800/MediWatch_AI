@@ -1,0 +1,14 @@
+# Deep Learning (PyTorch LSTM) training & evaluation dependencies
+# Strictly separate from backend/ and ml/. Pin exact versions during Phase 7 setup.
+torch>=2.3,<3.0
+numpy>=1.26,<3.0
+pandas>=2.2,<3.0
+scikit-learn>=1.5,<2.0
+pyarrow>=17.0,<20.0
+matplotlib>=3.9,<4.0
+pyyaml>=6.0,<7.0
+tqdm>=4.66,<5.0
+# Dev / test
+pytest>=8.3,<9.0
+ruff>=0.6,<1.0
+black>=24.8,<25.0

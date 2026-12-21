@@ -1,0 +1,41 @@
+# Phase 5 Offline Outcome Model Training Configuration
+# Strictly serving-aligned features produced by Phase 4 (`ml/data/processed/`).
+
+model_version: "v1.0.0"
+random_seed: 42
+dataset_name: "PhysioNet/CinC Challenge 2012 (Set A)"
+
+paths:
+  processed_dir: ml/data/processed
+  artifacts_dir: ml/artifacts
+  model_cards_dir: docs/model_cards
+
+threshold_tuning:
+  # F2 favors recall/sensitivity slightly over precision for early-warning triage demos.
+  metric: "f2"
+  grid_min: 0.05
+  grid_max: 0.90
+  grid_steps: 171
+
+logistic_regression:
+  model_name: "logreg_outcome"
+  C: 0.5
+  max_iter: 2000
+  class_weight: "balanced"
+
+xgboost:
+  model_name: "xgboost_outcome"
+  n_estimators: 500
+  max_depth: 4
+  learning_rate: 0.03
+  subsample: 0.8
+  colsample_bytree: 0.8
+  min_child_weight: 5
+  reg_alpha: 0.1
+  reg_lambda: 1.0
+  early_stopping_rounds: 35
+  eval_metric: "aucpr"
+
+shap:
+  enabled: true
+  max_background_samples: 300

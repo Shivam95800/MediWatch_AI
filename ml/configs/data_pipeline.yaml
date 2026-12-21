@@ -1,0 +1,52 @@
+# Phase 4 Data Acquisition & Preprocessing Configuration (No Training)
+random_seed: 42
+
+paths:
+  raw_dir: ml/data/raw
+  interim_dir: ml/data/interim
+  processed_dir: ml/data/processed
+
+splits:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+datasets:
+  challenge2012:
+    version: "1.0.0"
+    license: "ODC-By-1.0"
+    base_url: "https://physionet.org/files/challenge-2012/1.0.0"
+    files:
+      - "set-a.tar.gz"
+      - "Outcomes-a.txt"
+    window_hours: 48
+    max_missing_age: 130
+  eicu_demo:
+    version: "2.0.1"
+    license: "ODbL-1.0"
+    base_url: "https://physionet.org/files/eicu-crd-demo/2.0.1"
+    files:
+      - "patient.csv.gz"
+      - "vitalPeriodic.csv.gz"
+      - "vitalAperiodic.csv.gz"
+
+# Physiological bounds used to turn impossible sensor artifacts into NaN.
+physiological_bounds:
+  hr: [20.0, 250.0]
+  spo2: [50.0, 100.0]
+  temp_c: [30.0, 44.0]
+  rr: [4.0, 70.0]
+  sys_bp: [40.0, 300.0]
+  dias_bp: [20.0, 200.0]
+
+features:
+  core_vitals:
+    - hr
+    - spo2
+    - temp_c
+    - rr
+    - sys_bp
+    - dias_bp
+  # Keep serving-aligned features free of lab-only variables unavailable in live stream.
+  include_missingness_indicators: false
+  include_static_demographics: true
