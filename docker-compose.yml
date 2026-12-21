@@ -21,6 +21,8 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+      args:
+        INSTALL_INFERENCE_DEPS: ${INSTALL_INFERENCE_DEPS:-true}
     container_name: mediwatch-backend
     restart: unless-stopped
     env_file:
