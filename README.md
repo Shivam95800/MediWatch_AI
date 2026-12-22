@@ -23,8 +23,9 @@ All three models were trained on the exact same stratified patient-level split (
 - **Isolation Forest (`isolation_forest_vitals`, `v1.0.0`, `contamination=0.02`):** Trained on surviving normal-range Challenge 2012 Set A hourly windows (fallback while `eICU-CRD Demo` download throttled). Test normal false-alarm rate: `0.0` (`n=66`), out-of-range detection rate: `0.1054` (`n=27,526`, largely reflecting high `SaO2`/`RR` missingness — documented honestly in the model card).
 - **SHAP Explainability:** Real global SHAP summary plot saved to `ml/artifacts/xgboost_outcome/v1.0.0/reports/shap_summary.png` (top drivers recorded in the model card) and live local top-5 `shap_tree` contributors served by `XGBoostPredictor`.
 
-### Quick Start
-See [05 – Demo Walkthrough](docs/05_demo_walkthrough.md) for the full startup, dataset download/training, simulator, and testing guide.
+### Quick Start & Deployment
+- Local demo guide: [05 – Demo Walkthrough](docs/05_demo_walkthrough.md)
+- Cloud deployment (Vercel + Render + MongoDB Atlas): [07 – Deployment Guide](docs/07_deployment_guide.md)
 
 Run `docker compose up --build` once Docker Desktop is installed and running:
 - Frontend setup shell: `http://localhost:5173`

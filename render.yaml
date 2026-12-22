@@ -1,0 +1,35 @@
+# Render Blueprint for MediWatch AI Backend (Docker Web Service)
+# Connect MongoDB Atlas M0 via MONGO_URI (entered securely in Render Dashboard — never committed).
+services:
+  - type: web
+    name: mediwatch-ai-backend
+    runtime: docker
+    plan: starter # Recommended >=1GB RAM if serving XGBoost + Isolation Forest + CPU PyTorch
+    rootDir: backend
+    dockerfilePath: ./Dockerfile.prod
+    dockerContext: .
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: MONGO_URI
+        sync: false # Set your MongoDB Atlas SRV URI in Render Dashboard
+      - key: MONGO_DB_NAME
+        value: mediwatch_ai
+      - key: CORS_ORIGINS
+        sync: false # Set your Vercel URL, e.g. https://mediwatch-ai.vercel.app
+      - key: REQUEST_RATE_LIMIT_PER_MINUTE
+        value: "120"
+      - key: ENABLE_SIMULATOR_API
+        value: "false"
+      - key: ENABLE_AUTH
+        value: "false" # Set "true" + strong JWT_SECRET_KEY before public shared use
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ML_ARTIFACTS_DIR
+        value: /artifacts/ml
+      - key: DL_ARTIFACTS_DIR
+        value: /artifacts/dl
